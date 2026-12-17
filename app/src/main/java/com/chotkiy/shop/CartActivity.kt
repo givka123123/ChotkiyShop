@@ -42,9 +42,8 @@ class CartActivity : AppCompatActivity() {
                 Toast.makeText(this, "Корзина пуста", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            Toast.makeText(this, "Заказ оформлен! Спасибо!", Toast.LENGTH_LONG).show()
-            CartManager.clear()
-            updateUI()
+            // ✅ Переход на экран оформления
+            startActivity(Intent(this, CheckoutActivity::class.java))
         }
 
         findViewById<TextView>(R.id.navHome).setOnClickListener {

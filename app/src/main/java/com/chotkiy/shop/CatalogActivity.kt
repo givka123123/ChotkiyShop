@@ -11,17 +11,58 @@ import androidx.recyclerview.widget.RecyclerView
 
 class CatalogActivity : AppCompatActivity() {
 
-    private val products = listOf(
-        Product(1, "Футболка Chetkiy", 1990.0, "Стильная футболка с логотипом", R.drawable.chetkiyshop),
-        Product(2, "Худи Chetkiy", 3490.0, "Тёплое худи премиум качества", R.drawable.chetkiyshop),
-        Product(3, "Кепка Chetkiy", 990.0, "Бейсболка с вышивкой", R.drawable.chetkiyshop),
-        Product(4, "Штаны Chetkiy", 2990.0, "Джоггеры из хлопка", R.drawable.chetkiyshop),
-        Product(5, "Кроссовки Chetkiy", 5990.0, "Удобные кроссовки для города", R.drawable.chetkiyshop),
-        Product(6, "Рюкзак Chetkiy", 2490.0, "Вместительный городской рюкзак", R.drawable.chetkiyshop)
+    companion object {
+        val products = listOf(
+            Product(1, "Футболка Chotkiy", 1990.0, "Стильная футболка с логотипом бренда. Свободный крой, плотный хлопок.", R.drawable.chetkiyshop,
+                sizes = listOf("S", "M", "L", "XL", "XXL"),
+                material = "100% хлопок, плотность 220 г/м²",
+                composition = "Основная ткань: 100% органический хлопок",
+                deliveryDays = "3–5 рабочих дней по России",
+                care = "Машинная стирка при 30°C. Не отбеливать. Сушить в расправленном виде.",
+                country = "Сделано в России",
+                article = "CHT-1001"),
+            Product(2, "Худи Chotkiy", 3490.0, "Тёплое худи премиум качества с начёсом. Оверсайз посадка.", R.drawable.chetkiyshop,
+                sizes = listOf("S", "M", "L", "XL"),
+                material = "80% хлопок, 20% полиэстер",
+                composition = "Верх: футер с начёсом. Манжеты: рибана",
+                deliveryDays = "3–5 рабочих дней",
+                care = "Стирка при 30°C. Не гладить принт.",
+                country = "Сделано в России",
+                article = "CHT-1002"),
+            Product(3, "Кепка Chotkiy", 990.0, "Бейсболка с вышитым логотипом. Регулируемый размер.", R.drawable.chetkiyshop,
+                sizes = listOf("ONE SIZE"),
+                material = "100% хлопок",
+                composition = "Основная ткань: хлопок. Застёжка: металл",
+                deliveryDays = "2–4 рабочих дня",
+                care = "Ручная стирка. Не мять.",
+                country = "Сделано в России",
+                article = "CHT-1003"),
+            Product(4, "Штаны Chotkiy", 2990.0, "Джоггеры из плотного хлопка. Эластичные манжеты.", R.drawable.chetkiyshop,
+                sizes = listOf("S", "M", "L", "XL"),
+                material = "95% хлопок, 5% эластан",
+                composition = "Основная ткань: футер. Пояс: эластичная резинка",
+                deliveryDays = "3–5 рабочих дней",
+                care = "Стирка при 30°C. Не отбеливать.",
+                country = "Сделано в России",
+                article = "CHT-1004"),
+            Product(5, "Кроссовки Chotkiy", 5990.0, "Удобные кроссовки для города. Амортизирующая подошва.", R.drawable.chetkiyshop,
+                sizes = listOf("39", "40", "41", "42", "43", "44"),
+                material = "Текстиль + резина",
+                composition = "Верх: текстиль. Подошва: резина. Стелька: EVA",
+                deliveryDays = "5–7 рабочих дней",
+                care = "Протирать влажной тканью. Не стирать в машине.",
+                country = "Сделано в России",
+                article = "CHT-1005"),
+            Product(6, "Рюкзак Chotkiy", 2490.0, "Вместительный городской рюкзак с отделением для ноутбука.", R.drawable.chetkiyshop,
+                sizes = listOf("ONE SIZE"),
+                material = "Полиэстер 600D",
+                composition = "Основная ткань: полиэстер. Фурнитура: металл",
+                deliveryDays = "3–5 рабочих дней",
+                care = "Протирать влажной тканью.",
+                country = "Сделано в России",
+                article = "CHT-1006")
         )
-
-
-
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,10 +70,15 @@ class CatalogActivity : AppCompatActivity() {
 
         findViewById<RecyclerView>(R.id.recyclerProducts).apply {
             layoutManager = LinearLayoutManager(this@CatalogActivity)
-            adapter = ProductAdapter(products) { product ->
-                CartManager.add(product)
-                Toast.makeText(this@CatalogActivity, "${product.name} в корзине", Toast.LENGTH_SHORT).show()
-            }
+            adapter = ProductAdapter(products,
+                onAddToCart = { product ->
+                    CartManager.add(product)
+                    Toast.makeText(this@CatalogActivity, "${product.name} в корзине", Toast.LENGTH_SHORT).show()
+                },
+                onItemClick = { product ->
+                    ProductDetailActivity.start(this@CatalogActivity, product.id)
+                }
+            )
         }
 
         findViewById<TextView>(R.id.navHome).setOnClickListener {

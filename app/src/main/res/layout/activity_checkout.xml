@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_brand"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Шапка -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="24dp"
+            android:background="@color/white">
+
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@android:drawable/ic_menu_revert"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Назад" />
+
+            <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CHETKIY."
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary_dark" />
+
+            <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
+
+            <ImageView
+                android:id="@+id/iconCartTop"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@android:drawable/ic_menu_sort_by_size"
+                android:contentDescription="Корзина" />
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border" />
+
+        <!-- Контент -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="32dp"
+            android:paddingBottom="120dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ОФОРМЛЕНИЕ ЗАКАЗА"
+                android:textSize="40sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary_dark" />
+
+            <!-- Контактные данные -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="КОНТАКТНЫЕ ДАННЫЕ"
+                android:textSize="12sp"
+                android:textColor="@color/text_light"
+                android:letterSpacing="0.3"
+                android:textStyle="bold"
+                android:layout_marginTop="32dp" />
+
+            <EditText
+                android:id="@+id/etName"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Имя и фамилия"
+                android:textSize="14sp"
+                android:textColor="@color/primary_dark"
+                android:background="@drawable/input_bg"
+                android:paddingHorizontal="16dp"
+                android:layout_marginTop="12dp"
+                android:inputType="textPersonName" />
+
+            <EditText
+                android:id="@+id/etPhone"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Телефон"
+                android:textSize="14sp"
+                android:textColor="@color/primary_dark"
+                android:background="@drawable/input_bg"
+                android:paddingHorizontal="16dp"
+                android:layout_marginTop="12dp"
+                android:inputType="phone" />
+
+            <EditText
+                android:id="@+id/etEmail"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Email"
+                android:textSize="14sp"
+                android:textColor="@color/primary_dark"
+                android:background="@drawable/input_bg"
+                android:paddingHorizontal="16dp"
+                android:layout_marginTop="12dp"
+                android:inputType="textEmailAddress" />
+
+            <!-- Адрес доставки -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="АДРЕС ДОСТАВКИ"
+                android:textSize="12sp"
+                android:textColor="@color/text_light"
+                android:letterSpacing="0.3"
+                android:textStyle="bold"
+                android:layout_marginTop="32dp" />
+
+            <EditText
+                android:id="@+id/etCity"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Город"
+                android:textSize="14sp"
+                android:textColor="@color/primary_dark"
+                android:background="@drawable/input_bg"
+                android:paddingHorizontal="16dp"
+                android:layout_marginTop="12dp"
+                android:inputType="text" />
+
+            <EditText
+                android:id="@+id/etAddress"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Улица и дом"
+                android:textSize="14sp"
+                android:textColor="@color/primary_dark"
+                android:background="@drawable/input_bg"
+                android:paddingHorizontal="16dp"
+                android:layout_marginTop="12dp"
+                android:inputType="textPostalAddress" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="12dp">
+
+                <EditText
+                    android:id="@+id/etApartment"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:hint="Квартира"
+                    android:textSize="14sp"
+                    android:textColor="@color/primary_dark"
+                    android:background="@drawable/input_bg"
+                    android:paddingHorizontal="16dp"
+                    android:inputType="text" />
+
+                <View android:layout_width="12dp" android:layout_height="0dp" />
+
+                <EditText
+                    android:id="@+id/etZip"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:hint="Индекс"
+                    android:textSize="14sp"
+                    android:textColor="@color/primary_dark"
+                    android:background="@drawable/input_bg"
+                    android:paddingHorizontal="16dp"
+                    android:inputType="number" />
+            </LinearLayout>
+
+            <!-- Способ доставки -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="СПОСОБ ДОСТАВКИ"
+                android:textSize="12sp"
+                android:textColor="@color/text_light"
+                android:letterSpacing="0.3"
+                android:textStyle="bold"
+                android:layout_marginTop="32dp" />
+
+            <RadioGroup
+                android:id="@+id/rgDelivery"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <RadioButton
+                    android:id="@+id/rbCourier"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Курьером — 3–5 дней"
+                    android:textSize="14sp"
+                    android:textColor="@color/primary_dark"
+                    android:checked="true" />
+
+                <RadioButton
+                    android:id="@+id/rbPickup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Пункт выдачи — 2–4 дня"
+                    android:textSize="14sp"
+                    android:textColor="@color/primary_dark" />
+
+                <RadioButton
+                    android:id="@+id/rbPost"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Почта России — 7–14 дней"
+                    android:textSize="14sp"
+                    android:textColor="@color/primary_dark" />
+            </RadioGroup>
+
+            <!-- Способ оплаты -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="СПОСОБ ОПЛАТЫ"
+                android:textSize="12sp"
+                android:textColor="@color/text_light"
+                android:letterSpacing="0.3"
+                android:textStyle="bold"
+                android:layout_marginTop="32dp" />
+
+            <RadioGroup
+                android:id="@+id/rgPayment"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <RadioButton
+                    android:id="@+id/rbCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Банковской картой онлайн"
+                    android:textSize="14sp"
+                    android:textColor="@color/primary_dark"
+                    android:checked="true" />
+
+                <RadioButton
+                    android:id="@+id/rbCash"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Наличными при получении"
+                    android:textSize="14sp"
+                    android:textColor="@color/primary_dark" />
+            </RadioGroup>
+
+            <!-- Комментарий -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="КОММЕНТАРИЙ К ЗАКАЗУ"
+                android:textSize="12sp"
+                android:textColor="@color/text_light"
+                android:letterSpacing="0.3"
+                android:textStyle="bold"
+                android:layout_marginTop="32dp" />
+
+            <EditText
+                android:id="@+id/etComment"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:hint="Например: код домофона, пожелания по доставке..."
+                android:textSize="14sp"
+                android:textColor="@color/primary_dark"
+                android:background="@drawable/input_bg"
+                android:padding="16dp"
+                android:gravity="top"
+                android:layout_marginTop="12dp"
+                android:inputType="textMultiLine" />
+
+        </LinearLayout>
+
+        <!-- Нижняя панель с итогом -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="16dp"
+            android:background="@color/white"
+            android:elevation="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Итого к оплате"
+                    android:textSize="16sp"
+                    android:textColor="@color/text_gray" />
+
+                <TextView
+                    android:id="@+id/txtTotal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0 ₽"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/primary_dark" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnPlaceOrder"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Оформить заказ"
+                android:textSize="14sp"
+                android:textColor="@color/white"
+                android:textAllCaps="false"
+                android:backgroundTint="@color/black"
+                android:layout_marginTop="12dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

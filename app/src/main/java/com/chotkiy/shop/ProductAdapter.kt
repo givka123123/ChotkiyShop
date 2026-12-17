@@ -10,7 +10,8 @@ import androidx.recyclerview.widget.RecyclerView
 
 class ProductAdapter(
     private val products: List<Product>,
-    private val onAddToCart: (Product) -> Unit
+    private val onAddToCart: (Product) -> Unit,
+    private val onItemClick: (Product) -> Unit  // ✅ новое
 ) : RecyclerView.Adapter<ProductAdapter.ProductViewHolder>() {
 
     class ProductViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -32,10 +33,12 @@ class ProductAdapter(
         holder.txtName.text = product.name
         holder.txtDescription.text = product.description
         holder.txtPrice.text = "${String.format("%.0f", product.price)} ₽"
-
         holder.imgProduct.setImageResource(product.imageRes)
 
         holder.btnAddToCart.setOnClickListener { onAddToCart(product) }
+
+        // ✅ Клик по всей карточке → открыть описание
+        holder.itemView.setOnClickListener { onItemClick(product) }
     }
 
     override fun getItemCount() = products.size

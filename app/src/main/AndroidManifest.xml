@@ -1,17 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="Chotkiy Shop"
-        android:theme="@style/Theme.ChotkiyShop"
-        tools:targetApi="31">
+        android:theme="@style/Theme.ChotkiyShop">
 
-        <activity
-            android:name=".HomeActivity"
-            android:exported="true">
+        <activity android:name=".HomeActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -20,6 +16,9 @@
 
         <activity android:name=".CatalogActivity" />
         <activity android:name=".CartActivity" />
+        <activity android:name=".CheckoutActivity" />
+        <activity android:name=".OrderSuccessActivity" />
+        <activity android:name=".ProductDetailActivity" />  <!-- ✅ новая -->
 
     </application>
 </manifest>
