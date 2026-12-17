@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 class ProductAdapter(
     private val products: List<Product>,
     private val onAddToCart: (Product) -> Unit,
-    private val onItemClick: (Product) -> Unit  // ✅ новое
+    private val onItemClick: (Product) -> Unit
 ) : RecyclerView.Adapter<ProductAdapter.ProductViewHolder>() {
 
     class ProductViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -37,7 +37,6 @@ class ProductAdapter(
 
         holder.btnAddToCart.setOnClickListener { onAddToCart(product) }
 
-        // ✅ Клик по всей карточке → открыть описание
         holder.itemView.setOnClickListener { onItemClick(product) }
     }
 
