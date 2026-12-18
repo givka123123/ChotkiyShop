@@ -1,363 +1,299 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_brand"
-    android:fillViewport="true">
+    android:orientation="vertical"
+    android:background="@drawable/bg_brand">
+
+    <!-- ===== ФИКСИРОВАННАЯ ШАПКА ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="12dp"
+        android:background="@color/white"
+        android:elevation="4dp">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@android:drawable/ic_menu_revert"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Назад" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CHETKIY."
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary_dark"
+            android:letterSpacing="0.05"
+            android:layout_marginStart="12dp" />
+
+        <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btnProfile"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:minWidth="60dp"
+            android:text="Вход"
+            android:textSize="11sp"
+            android:textColor="@color/white"
+            android:textAllCaps="false"
+            android:background="@drawable/profile_button_bg"
+            android:paddingHorizontal="10dp" />
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border" />
+
+    <!-- ===== СКРОЛЛИРУЕМЫЙ КОНТЕНТ ===== -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Фото товара -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="360dp"
+                android:background="#f1f5f9">
+
+                <ImageView
+                    android:id="@+id/imgProduct"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:contentDescription="Фото товара" />
+            </FrameLayout>
+
+            <!-- Информационный блок -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="24dp"
+                android:paddingTop="28dp"
+                android:paddingBottom="32dp">
+
+                <!-- Название и цена -->
+                <TextView
+                    android:id="@+id/txtName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="30sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/primary_dark" />
+
+                <TextView
+                    android:id="@+id/txtPrice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/primary_dark"
+                    android:layout_marginTop="8dp" />
+
+                <TextView
+                    android:id="@+id/txtArticle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_light"
+                    android:letterSpacing="0.2"
+                    android:layout_marginTop="4dp" />
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="@color/border" android:layout_marginTop="20dp" />
+
+                <!-- ОПИСАНИЕ -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="20dp"
+                    android:letterSpacing="0.3"
+                    android:text="ОПИСАНИЕ"
+                    android:textColor="@color/black"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtDescription"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="15sp" android:textColor="@color/black"
+                    android:lineSpacingExtra="4dp" android:layout_marginTop="10dp" />
+
+                <!-- РАЗМЕР -->
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="РАЗМЕР" android:textSize="12sp" android:textColor="@color/black"
+                    android:letterSpacing="0.3" android:textStyle="bold" android:layout_marginTop="20dp" />
+
+                <LinearLayout
+                    android:id="@+id/sizesContainer"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginTop="12dp" />
+
+                <!-- СОСТАВ -->
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="СОСТАВ" android:textSize="12sp" android:textColor="@color/black"
+                    android:letterSpacing="0.3" android:textStyle="bold" android:layout_marginTop="20dp" />
+
+                <TextView
+                    android:id="@+id/txtComposition"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="15sp" android:textColor="@color/black"
+                    android:lineSpacingExtra="4dp" android:layout_marginTop="10dp" />
+
+                <!-- МАТЕРИАЛ -->
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="МАТЕРИАЛ" android:textSize="12sp" android:textColor="@color/black"
+                    android:letterSpacing="0.3" android:textStyle="bold" android:layout_marginTop="20dp" />
+
+                <TextView
+                    android:id="@+id/txtMaterial"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="15sp" android:textColor="@color/black" android:layout_marginTop="10dp" />
+
+                <!-- ПРОИЗВОДСТВО -->
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="ПРОИЗВОДСТВО" android:textSize="12sp" android:textColor="@color/black"
+                    android:letterSpacing="0.3" android:textStyle="bold" android:layout_marginTop="20dp" />
+
+                <TextView
+                    android:id="@+id/txtCountry"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="15sp" android:textColor="@color/black" android:layout_marginTop="10dp" />
+
+                <!-- ДОСТАВКА -->
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="ДОСТАВКА" android:textSize="12sp" android:textColor="@color/black"
+                    android:letterSpacing="0.3" android:textStyle="bold" android:layout_marginTop="20dp" />
+
+                <TextView
+                    android:id="@+id/txtDelivery"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="15sp" android:textColor="@color/black" android:layout_marginTop="10dp" />
+
+                <!-- УХОД -->
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="УХОД" android:textSize="12sp" android:textColor="@color/black"
+                    android:letterSpacing="0.3" android:textStyle="bold" android:layout_marginTop="20dp" />
+
+                <TextView
+                    android:id="@+id/txtCare"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="15sp" android:textColor="@color/black"
+                    android:lineSpacingExtra="4dp" android:layout_marginTop="10dp" />
+
+                <!-- ===== ОТЗЫВЫ ===== -->
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="@color/border" android:layout_marginTop="28dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="ОТЗЫВЫ" android:textSize="12sp" android:textColor="@color/text_light"
+                        android:letterSpacing="0.3" android:textStyle="bold" />
+
+                    <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/txtReviewCount"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textSize="13sp" android:textColor="@color/text_gray" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="14dp">
+
+                    <TextView
+                        android:id="@+id/txtAvgRating"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0.0" android:textSize="38sp" android:textStyle="bold"
+                        android:textColor="@color/primary_dark" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:paddingStart="14dp">
+
+                        <TextView
+                            android:id="@+id/txtAvgStars"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="☆☆☆☆☆" android:textSize="15sp" android:textColor="@color/black"
+                            android:letterSpacing="0.15" />
+
+                        <TextView
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="на основе отзывов покупателей" android:textSize="12sp"
+                            android:textColor="@color/text_light" android:layout_marginTop="4dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerReviews"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp" android:nestedScrollingEnabled="false" />
+
+                <Button
+                    android:id="@+id/btnWriteReview"
+                    android:layout_width="match_parent" android:layout_height="52dp"
+                    android:text="Написать отзыв" android:textSize="14sp"
+                    android:textColor="@color/primary_dark" android:textAllCaps="false"
+                    android:backgroundTint="@color/white" android:layout_marginTop="14dp" />
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ===== ФИКСИРОВАННАЯ НИЖНЯЯ ПАНЕЛЬ ===== -->
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="14dp"
+        android:background="@color/white"
+        android:elevation="8dp">
 
-        <!-- Шапка -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="64dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="24dp"
-            android:background="@color/white">
-
-            <ImageButton
-                android:id="@+id/btnBack"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:src="@android:drawable/ic_menu_revert"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Назад" />
-
-            <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="CHETKIY."
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:textColor="@color/primary_dark" />
-
-            <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
-
-            <ImageView
-                android:id="@+id/iconCartTop"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@android:drawable/ic_menu_sort_by_size"
-                android:contentDescription="Корзина" />
-        </LinearLayout>
-
-        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border" />
-
-        <!-- Фото товара -->
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="400dp"
-            android:background="#f1f5f9">
-
-            <ImageView
-                android:id="@+id/imgProduct"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="centerCrop"
-                android:contentDescription="Фото товара" />
-        </FrameLayout>
-
-        <!-- Контент -->
-        <LinearLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/txtSelectedSize"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingHorizontal="24dp"
-            android:paddingTop="32dp"
-            android:paddingBottom="100dp">
+            android:text="Выберите размер"
+            android:textSize="12sp"
+            android:textColor="@color/text_light"
+            android:layout_marginBottom="8dp" />
 
-            <!-- Название и цена -->
-            <TextView
-                android:id="@+id/txtName"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="32sp"
-                android:textStyle="bold"
-                android:textColor="@color/primary_dark" />
-
-            <TextView
-                android:id="@+id/txtPrice"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                android:textColor="@color/primary_dark"
-                android:layout_marginTop="8dp" />
-
-            <TextView
-                android:id="@+id/txtArticle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="12sp"
-                android:textColor="@color/black"
-                android:letterSpacing="0.2"
-                android:layout_marginTop="4dp" />
-
-            <!-- Разделитель -->
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/black" android:layout_marginTop="24dp" />
-
-            <!-- Описание -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="ОПИСАНИЕ"
-                android:textSize="12sp"
-                android:textColor="@color/black"
-                android:letterSpacing="0.3"
-                android:textStyle="bold"
-                android:layout_marginTop="24dp" />
-
-            <TextView
-                android:id="@+id/txtDescription"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="15sp"
-                android:textColor="@color/black"
-                android:lineSpacingExtra="4dp"
-                android:layout_marginTop="12dp" />
-
-            <!-- Размеры -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="РАЗМЕР"
-                android:textSize="12sp"
-                android:textColor="@color/black"
-                android:letterSpacing="0.3"
-                android:textStyle="bold"
-                android:layout_marginTop="24dp" />
-
-            <LinearLayout
-                android:id="@+id/sizesContainer"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="12dp" />
-
-            <!-- Состав -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="СОСТАВ"
-                android:textSize="12sp"
-                android:textColor="@color/black"
-                android:letterSpacing="0.3"
-                android:textStyle="bold"
-                android:layout_marginTop="24dp" />
-
-            <TextView
-                android:id="@+id/txtComposition"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="15sp"
-                android:textColor="@color/black"
-                android:lineSpacingExtra="4dp"
-                android:layout_marginTop="12dp" />
-
-            <!-- Материал -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="МАТЕРИАЛ"
-                android:textSize="12sp"
-                android:textColor="@color/black"
-                android:letterSpacing="0.3"
-                android:textStyle="bold"
-                android:layout_marginTop="24dp" />
-
-            <TextView
-                android:id="@+id/txtMaterial"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="15sp"
-                android:textColor="@color/black"
-                android:layout_marginTop="12dp" />
-
-            <!-- Страна -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="ПРОИЗВОДСТВО"
-                android:textSize="12sp"
-                android:textColor="@color/black"
-                android:letterSpacing="0.3"
-                android:textStyle="bold"
-                android:layout_marginTop="24dp" />
-
-            <TextView
-                android:id="@+id/txtCountry"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="15sp"
-                android:textColor="@color/black"
-                android:layout_marginTop="12dp" />
-
-            <!-- Доставка -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="ДОСТАВКА"
-                android:textSize="12sp"
-                android:textColor="@color/black"
-                android:letterSpacing="0.3"
-                android:textStyle="bold"
-                android:layout_marginTop="24dp" />
-
-            <TextView
-                android:id="@+id/txtDelivery"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="15sp"
-                android:textColor="@color/black"
-                android:layout_marginTop="12dp" />
-
-            <!-- Уход -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="УХОД"
-                android:textSize="12sp"
-                android:textColor="@color/black"
-                android:letterSpacing="0.3"
-                android:textStyle="bold"
-                android:layout_marginTop="24dp" />
-
-            <TextView
-                android:id="@+id/txtCare"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="15sp"
-                android:textColor="@color/black"
-                android:lineSpacingExtra="4dp"
-                android:layout_marginTop="12dp" />
-
-        </LinearLayout>
-
-        <!-- Нижняя панель с кнопкой (фиксированная) -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingHorizontal="24dp"
-            android:paddingVertical="16dp"
-            android:background="@color/white"
-            android:elevation="8dp">
-
-            <TextView
-                android:id="@+id/txtSelectedSize"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Выберите размер"
-                android:textSize="12sp"
-                android:textColor="@color/text_light"
-                android:layout_marginBottom="8dp" />
-
-            <Button
-                android:id="@+id/btnAddToCart"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:text="Добавить в корзину"
-                android:textSize="14sp"
-                android:textColor="@color/white"
-                android:textAllCaps="false"
-                android:backgroundTint="@color/black" />
-        </LinearLayout>
-        <!-- ===== ОТЗЫВЫ ===== -->
-        <View android:layout_width="match_parent" android:layout_height="1dp"
-            android:background="@color/border" android:layout_marginTop="32dp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginTop="24dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="ОТЗЫВЫ"
-                android:textSize="12sp"
-                android:textColor="@color/text_light"
-                android:letterSpacing="0.3"
-                android:textStyle="bold" />
-
-            <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
-
-            <TextView
-                android:id="@+id/txtReviewCount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="13sp"
-                android:textColor="@color/text_gray" />
-        </LinearLayout>
-
-        <!-- Средний рейтинг -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginTop="16dp">
-
-            <TextView
-                android:id="@+id/txtAvgRating"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="0.0"
-                android:textSize="40sp"
-                android:textStyle="bold"
-                android:textColor="@color/primary_dark" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingStart="16dp">
-
-                <TextView
-                    android:id="@+id/txtAvgStars"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="☆☆☆☆☆"
-                    android:textSize="16sp"
-                    android:textColor="@color/black"
-                    android:letterSpacing="0.15" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="на основе отзывов покупателей"
-                    android:textSize="12sp"
-                    android:textColor="@color/text_light"
-                    android:layout_marginTop="4dp" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Список отзывов -->
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerReviews"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:nestedScrollingEnabled="false" />
-
-        <!-- Кнопка написать отзыв -->
         <Button
-            android:id="@+id/btnWriteReview"
+            android:id="@+id/btnAddToCart"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:text="Написать отзыв"
+            android:text="Добавить в корзину"
             android:textSize="14sp"
-            android:textColor="@color/primary_dark"
+            android:textColor="@color/white"
             android:textAllCaps="false"
-            android:backgroundTint="@color/white"
-            android:layout_marginTop="16dp" />
+            android:backgroundTint="@color/black" />
     </LinearLayout>
-</ScrollView>
+
+</LinearLayout>

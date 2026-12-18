@@ -1,8 +1,10 @@
 package com.chotkiy.shop
 
+import android.app.AlertDialog
+import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
-import android.widget.ImageView
+import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -72,6 +74,10 @@ class CatalogActivity : AppCompatActivity() {
             layoutManager = LinearLayoutManager(this@CatalogActivity)
             adapter = ProductAdapter(products,
                 onAddToCart = { product ->
+                    if (!UserManager.isLoggedIn()) {
+                        showLoginRequiredDialog()
+                        return@ProductAdapter
+                    }
                     CartManager.add(product)
                     Toast.makeText(this@CatalogActivity, "${product.name} в корзине", Toast.LENGTH_SHORT).show()
                 },
@@ -84,11 +90,81 @@ class CatalogActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.navHome).setOnClickListener {
             startActivity(Intent(this, HomeActivity::class.java))
         }
+
         findViewById<TextView>(R.id.navCart).setOnClickListener {
-            startActivity(Intent(this, CartActivity::class.java))
+            if (!UserManager.isLoggedIn()) {
+                showLoginRequiredDialog()
+            } else {
+                startActivity(Intent(this, CartActivity::class.java))
+            }
         }
-        findViewById<ImageView>(R.id.iconCartTop).setOnClickListener {
-            startActivity(Intent(this, CartActivity::class.java))
+
+        findViewById<Button>(R.id.btnProfile).setOnClickListener {
+            if (UserManager.isLoggedIn()) {
+                showProfileMenu()
+            } else {
+                startActivity(Intent(this, LoginActivity::class.java))
+            }
         }
+
+        // ✅ iconCartTop УДАЛЁН — его больше нет в XML и в коде
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateProfileButton()
+    }
+
+    private fun updateProfileButton() {
+        val btnProfile = findViewById<Button>(R.id.btnProfile)
+        if (UserManager.isLoggedIn()) {
+            btnProfile.text = "Профиль"
+        } else {
+            btnProfile.text = "Вход"
+        }
+        // ✅ Всегда чёрный фон + белый текст
+        btnProfile.setBackgroundResource(R.drawable.profile_button_bg)
+        btnProfile.setTextColor(0xFFFFFFFF.toInt())
+    }
+
+    private fun showLoginRequiredDialog() {
+        AlertDialog.Builder(this)
+            .setTitle("Войдите в аккаунт")
+            .setMessage("Для добавления товаров в корзину необходимо войти или зарегистрироваться")
+            .setPositiveButton("Войти", DialogInterface.OnClickListener { _, _ ->
+                startActivity(Intent(this, LoginActivity::class.java))
+            })
+            .setNegativeButton("Позже", null)
+            .show()
+    }
+
+    private fun showProfileMenu() {
+        val user = UserManager.getCurrentUser() ?: return
+        val options = arrayOf("Мой профиль", "Выйти из аккаунта")
+
+        AlertDialog.Builder(this)
+            .setTitle(user.name)
+            .setItems(options, DialogInterface.OnClickListener { _, which ->
+                when (which) {
+                    0 -> {
+                        AlertDialog.Builder(this)
+                            .setTitle("Профиль")
+                            .setMessage(
+                                "Имя: ${user.name}\n" +
+                                        "Email: ${user.email}\n" +
+                                        "Телефон: ${user.phone}\n" +
+                                        "Дата регистрации: ${user.registeredAt}"
+                            )
+                            .setPositiveButton("OK", null)
+                            .show()
+                    }
+                    1 -> {
+                        UserManager.logout()
+                        Toast.makeText(this, "Вы вышли из аккаунта", Toast.LENGTH_SHORT).show()
+                        updateProfileButton()
+                    }
+                }
+            })
+            .show()
     }
 }

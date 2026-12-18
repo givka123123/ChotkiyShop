@@ -9,6 +9,12 @@ class CheckoutActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!UserManager.isLoggedIn()) {
+            Toast.makeText(this, "Войдите в аккаунт для оформления заказа", Toast.LENGTH_LONG).show()
+            startActivity(Intent(this, LoginActivity::class.java))
+            finish()
+            return
+        }
         setContentView(R.layout.activity_checkout)
 
         // Проверяем, что корзина не пуста
@@ -30,9 +36,6 @@ class CheckoutActivity : AppCompatActivity() {
     private fun setupButtons() {
         findViewById<ImageButton>(R.id.btnBack).setOnClickListener { finish() }
 
-        findViewById<ImageView>(R.id.iconCartTop).setOnClickListener {
-            startActivity(Intent(this, CartActivity::class.java))
-        }
 
         findViewById<Button>(R.id.btnPlaceOrder).setOnClickListener {
             if (validateForm()) {

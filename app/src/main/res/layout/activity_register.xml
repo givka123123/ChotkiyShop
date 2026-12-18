@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_brand"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Шапка -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="24dp"
+            android:background="@color/white">
+
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@android:drawable/ic_menu_revert"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Назад" />
+
+            <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CHETKIY."
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary_dark" />
+
+            <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border" />
+
+        <!-- Контент -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="40dp"
+            android:paddingBottom="40dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="РЕГИСТРАЦИЯ"
+                android:textSize="40sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary_dark" />
+
+            <TextView
+                android:layout_width="280dp"
+                android:layout_height="wrap_content"
+                android:text="Создайте аккаунт для оформления заказов"
+                android:textSize="15sp"
+                android:textColor="@color/text_gray"
+                android:layout_marginTop="16dp" />
+
+            <!-- Имя -->
+            <EditText
+                android:id="@+id/etName"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Имя"
+                android:textSize="14sp"
+                android:textColor="@color/primary_dark"
+                android:background="@drawable/input_bg"
+                android:paddingHorizontal="16dp"
+                android:layout_marginTop="32dp"
+                android:inputType="textPersonName" />
+
+            <!-- Email -->
+            <EditText
+                android:id="@+id/etEmail"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Email"
+                android:textSize="14sp"
+                android:textColor="@color/primary_dark"
+                android:background="@drawable/input_bg"
+                android:paddingHorizontal="16dp"
+                android:layout_marginTop="12dp"
+                android:inputType="textEmailAddress" />
+
+            <!-- Телефон -->
+            <EditText
+                android:id="@+id/etPhone"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Телефон"
+                android:textSize="14sp"
+                android:textColor="@color/primary_dark"
+                android:background="@drawable/input_bg"
+                android:paddingHorizontal="16dp"
+                android:layout_marginTop="12dp"
+                android:inputType="phone" />
+
+            <!-- Пароль -->
+            <EditText
+                android:id="@+id/etPassword"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Пароль"
+                android:textSize="14sp"
+                android:textColor="@color/primary_dark"
+                android:background="@drawable/input_bg"
+                android:paddingHorizontal="16dp"
+                android:layout_marginTop="12dp"
+                android:inputType="textPassword" />
+
+            <!-- Подтверждение пароля -->
+            <EditText
+                android:id="@+id/etPasswordConfirm"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Повторите пароль"
+                android:textSize="14sp"
+                android:textColor="@color/primary_dark"
+                android:background="@drawable/input_bg"
+                android:paddingHorizontal="16dp"
+                android:layout_marginTop="12dp"
+                android:inputType="textPassword" />
+
+            <!-- Кнопка регистрации -->
+            <Button
+                android:id="@+id/btnRegister"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Создать аккаунт"
+                android:textSize="14sp"
+                android:textColor="@color/white"
+                android:textAllCaps="false"
+                android:backgroundTint="@color/black"
+                android:layout_marginTop="32dp" />
+
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

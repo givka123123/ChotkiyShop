@@ -5,87 +5,82 @@
     android:orientation="vertical"
     android:background="@drawable/bg_brand">
 
-    <!-- Шапка -->
+    <!-- ===== ФИКСИРОВАННАЯ ШАПКА ===== -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="56dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingHorizontal="24dp">
+        android:paddingHorizontal="12dp"
+        android:background="@color/white"
+        android:elevation="4dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="CHETKIY."
-            android:textSize="20sp"
+            android:textSize="14sp"
             android:textStyle="bold"
-            android:textColor="@color/primary_dark" />
-
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
+            android:textColor="@color/primary_dark"
+            android:letterSpacing="0.05" />
 
         <TextView
             android:id="@+id/navHome"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:text="Главная"
-            android:textSize="14sp"
+            android:textSize="12sp"
             android:textColor="@color/text_gray"
-            android:paddingHorizontal="12dp"
+            android:gravity="center"
             android:paddingVertical="6dp" />
 
         <TextView
             android:id="@+id/navCatalog"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:text="Каталог"
-            android:textSize="14sp"
+            android:textSize="12sp"
             android:textColor="@color/text_gray"
-            android:paddingHorizontal="12dp"
+            android:gravity="center"
             android:paddingVertical="6dp" />
 
         <TextView
             android:id="@+id/navCart"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:text="Корзина"
-            android:textSize="14sp"
+            android:textSize="12sp"
             android:textColor="@color/primary_dark"
-            android:paddingHorizontal="12dp"
+            android:gravity="center"
             android:paddingVertical="6dp"
             android:background="@drawable/active_nav_border" />
 
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
+        <Button
+            android:id="@+id/btnProfile"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:minWidth="90dp"
+            android:text="Вход"
+            android:textSize="11sp"
+            android:textColor="@color/white"
+            android:textAllCaps="false"
+            android:background="@drawable/profile_button_bg"
+            android:paddingHorizontal="16dp"
+            android:layout_marginStart="8dp" />
 
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@android:drawable/ic_menu_myplaces"
-            android:layout_marginEnd="16dp"
-            android:contentDescription="Профиль" />
-
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@android:drawable/ic_menu_sort_by_size"
-            android:contentDescription="Корзина" />
     </LinearLayout>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/border" />
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border" />
 
-    <!-- Контент корзины -->
+    <!-- ===== СКРОЛЛИРУЕМЫЙ КОНТЕНТ КОРЗИНЫ ===== -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -155,7 +150,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="32dp"
-                android:visibility="gone" />
+                android:visibility="gone"
+                android:nestedScrollingEnabled="false" />
 
             <!-- Итого -->
             <LinearLayout
@@ -166,10 +162,7 @@
                 android:layout_marginTop="32dp"
                 android:visibility="gone">
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/border" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -210,18 +203,16 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Футер -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/border" />
+    <!-- ===== ФИКСИРОВАННЫЙ ФУТЕР ===== -->
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingHorizontal="24dp">
+        android:paddingHorizontal="24dp"
+        android:background="@color/white">
 
         <TextView
             android:layout_width="wrap_content"
@@ -231,10 +222,7 @@
             android:textStyle="bold"
             android:textColor="@color/primary_dark" />
 
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
+        <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -243,10 +231,7 @@
             android:textSize="12sp"
             android:textColor="@color/text_gray" />
 
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
+        <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
 
         <TextView
             android:id="@+id/footerCatalog"
@@ -256,4 +241,5 @@
             android:textSize="12sp"
             android:textColor="@color/text_gray" />
     </LinearLayout>
+
 </LinearLayout>
